@@ -13,4 +13,5 @@ public class PurchaseItemDto {
     private Long productId;
     private BigDecimal price;
     private BigDecimal amount;
+    private Long currencyId;
 }

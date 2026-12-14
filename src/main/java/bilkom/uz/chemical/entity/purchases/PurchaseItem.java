@@ -1,6 +1,7 @@
 package bilkom.uz.chemical.entity.purchases;
 
 import bilkom.uz.chemical.entity.products.Product;
+import bilkom.uz.chemical.entity.settings.Currency;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -32,4 +33,8 @@ public class PurchaseItem {
 
     @Column(precision = 15, scale = 3)
     private BigDecimal amount;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "currency_id")
+    private Currency currency;
 }

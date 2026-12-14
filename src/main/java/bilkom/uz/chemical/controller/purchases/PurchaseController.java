@@ -73,6 +73,11 @@ public class PurchaseController {
         return ResponseEntity.ok(purchaseService.edit(id, dto));
     }
 
+    @PutMapping("/reject/{id}")
+    public ResponseEntity<Result> reject(@PathVariable Long id) {
+        return ResponseEntity.ok(purchaseService.reject(id));
+    }
+
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<Result> delete(@PathVariable Long id) {
         return ResponseEntity.ok(purchaseService.delete(id));

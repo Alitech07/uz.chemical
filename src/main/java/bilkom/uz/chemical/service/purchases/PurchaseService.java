@@ -125,6 +125,9 @@ public class PurchaseService {
             item.setProduct(productOpt.get());
             item.setPrice(d.getPrice());
             item.setAmount(d.getAmount());
+            if (d.getCurrencyId() != null) {
+                currencyRepository.findById(d.getCurrencyId()).ifPresent(item::setCurrency);
+            }
             items.add(item);
         }
         return items;
@@ -140,6 +143,21 @@ public class PurchaseService {
         } catch (Exception e) {
             return new Result("Fayl yuklashda xato: " + e.getMessage(), false, null);
         }
+    }
+
+    @Transactional
+    public Result reject(Long id) {
+        return purchaseRepository.findById(id).map(purchase -> {
+            if (purchase.getStatus() == PurchaseStatus.APPROVED) {
+                return Result.warn("Omborga qo'shilgan xaridni qaytarib bo'lmaydi");
+            }
+            if (purchase.getStatus() == PurchaseStatus.REJECTED) {
+                return Result.warn("Bu xarid allaqachon qaytarilgan");
+            }
+            purchase.setStatus(PurchaseStatus.REJECTED);
+            purchaseRepository.save(purchase);
+            return new Result("Xarid qaytarildi", true);
+        }).orElse(new Result("Xarid topilmadi", false));
     }
 
     public Result delete(Long id) {
